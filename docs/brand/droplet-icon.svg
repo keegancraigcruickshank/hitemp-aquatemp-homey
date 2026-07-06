@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Water droplet -->
+  <path d="M43 8 C43 8 12 44 12 63 a31 31 0 0 0 62 0 C74 44 43 8 43 8 Z"
+        fill="none" stroke="#000" stroke-width="7" stroke-linejoin="round"/>
+  <!-- Wave inside the droplet -->
+  <path d="M25 66 q9 -7 18 0 t18 0"
+        fill="none" stroke="#000" stroke-width="6" stroke-linecap="round"/>
+  <!-- Heat arcs -->
+  <path d="M82 34 a24 24 0 0 0 0 -22" fill="none" stroke="#000" stroke-width="6" stroke-linecap="round"/>
+  <path d="M92 41 a38 38 0 0 0 0 -36" fill="none" stroke="#000" stroke-width="6" stroke-linecap="round"/>
+</svg>

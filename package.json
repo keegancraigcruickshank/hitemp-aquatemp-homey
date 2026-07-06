@@ -1,0 +1,30 @@
+{
+  "name": "au.com.cloudpixel.hitemp-aquatemp",
+  "version": "1.0.0",
+  "description": "HiTemp & AquaTemp heat pump app for Homey — control hot water and pool heat pumps connected to the AquaTemp/HiTemp cloud.",
+  "main": "app.js",
+  "scripts": {
+    "validate": "homey app validate --level publish",
+    "run": "homey app run",
+    "install-app": "homey app install"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/keegancraigcruickshank/hitemp-aquatemp-homey"
+  },
+  "keywords": [
+    "homey",
+    "homey-app",
+    "hitemp",
+    "evoheat",
+    "aquatemp",
+    "heat-pump",
+    "hot-water",
+    "pool"
+  ],
+  "author": "Keegan Cruickshank <keegan@cloudpixel.com.au>",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/homey": "npm:homey-apps-sdk-v3-types@^0.3.5"
+  }
+}

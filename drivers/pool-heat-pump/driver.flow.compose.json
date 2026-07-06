@@ -1,0 +1,140 @@
+{
+  "triggers": [
+    {
+      "id": "pool_mode_changed",
+      "title": {
+        "en": "The operating mode changed"
+      },
+      "tokens": [
+        {
+          "name": "mode",
+          "type": "string",
+          "title": {
+            "en": "Mode"
+          },
+          "example": {
+            "en": "heat"
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "pool_mode_is",
+      "title": {
+        "en": "The operating mode !{{is|isn't}}"
+      },
+      "titleFormatted": {
+        "en": "The operating mode !{{is|isn't}} [[mode]]"
+      },
+      "args": [
+        {
+          "name": "mode",
+          "type": "dropdown",
+          "title": {
+            "en": "Mode"
+          },
+          "values": [
+            {
+              "id": "heat",
+              "title": {
+                "en": "Heating"
+              }
+            },
+            {
+              "id": "cool",
+              "title": {
+                "en": "Cooling"
+              }
+            },
+            {
+              "id": "auto",
+              "title": {
+                "en": "Auto"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "silent_mode_is",
+      "title": {
+        "en": "Silent mode !{{is|isn't}} on"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "set_pool_mode",
+      "title": {
+        "en": "Set the operating mode"
+      },
+      "titleFormatted": {
+        "en": "Set the operating mode to [[mode]]"
+      },
+      "args": [
+        {
+          "name": "mode",
+          "type": "dropdown",
+          "title": {
+            "en": "Mode"
+          },
+          "values": [
+            {
+              "id": "heat",
+              "title": {
+                "en": "Heating"
+              }
+            },
+            {
+              "id": "cool",
+              "title": {
+                "en": "Cooling"
+              }
+            },
+            {
+              "id": "auto",
+              "title": {
+                "en": "Auto"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "set_silent_mode",
+      "title": {
+        "en": "Set silent mode"
+      },
+      "titleFormatted": {
+        "en": "Turn silent mode [[state]]"
+      },
+      "args": [
+        {
+          "name": "state",
+          "type": "dropdown",
+          "title": {
+            "en": "State"
+          },
+          "values": [
+            {
+              "id": "on",
+              "title": {
+                "en": "On"
+              }
+            },
+            {
+              "id": "off",
+              "title": {
+                "en": "Off"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

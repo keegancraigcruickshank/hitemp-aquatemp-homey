@@ -1,0 +1,15 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Silent mode"
+  },
+  "desc": {
+    "en": "Run the heat pump at reduced fan and compressor speed"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "toggle",
+  "uiQuickAction": false,
+  "icon": "/assets/capabilities/silent.svg",
+  "insights": false
+}

@@ -1,0 +1,19 @@
+name: Validate Homey App
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    name: Validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate app
+        uses: athombv/github-action-homey-app-validate@master
+        with:
+          level: publish

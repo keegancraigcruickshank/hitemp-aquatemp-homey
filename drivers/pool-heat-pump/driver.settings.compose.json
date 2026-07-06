@@ -1,0 +1,26 @@
+[
+  {
+    "type": "group",
+    "label": {
+      "en": "Connection"
+    },
+    "children": [
+      {
+        "id": "poll_interval",
+        "type": "number",
+        "label": {
+          "en": "Poll interval (seconds)"
+        },
+        "hint": {
+          "en": "How often to fetch the latest values from the cloud. The official app polls every 300 seconds."
+        },
+        "value": 300,
+        "min": 60,
+        "max": 900,
+        "units": {
+          "en": "s"
+        }
+      }
+    ]
+  }
+]

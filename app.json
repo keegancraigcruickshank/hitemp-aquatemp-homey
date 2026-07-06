@@ -1,0 +1,749 @@
+{
+  "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
+  "id": "au.com.cloudpixel.hitemp-aquatemp",
+  "version": "1.0.0",
+  "compatibility": ">=5.0.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "HiTemp & AquaTemp"
+  },
+  "description": {
+    "en": "Smart control for your hot water and pool heat pumps"
+  },
+  "category": [
+    "climate"
+  ],
+  "permissions": [],
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "brandColor": "#0F8FFD",
+  "author": {
+    "name": "Keegan Cruickshank",
+    "email": "keegan@cloudpixel.com.au"
+  },
+  "support": "mailto:keegan@cloudpixel.com.au",
+  "source": "https://github.com/keegancraigcruickshank/hitemp-aquatemp-homey",
+  "bugs": {
+    "url": "https://github.com/keegancraigcruickshank/hitemp-aquatemp-homey/issues"
+  },
+  "tags": {
+    "en": [
+      "hitemp",
+      "evoheat",
+      "aquatemp",
+      "heat pump",
+      "hot water",
+      "pool",
+      "pool heater",
+      "water heater"
+    ]
+  },
+  "flow": {
+    "triggers": [
+      {
+        "id": "hot_water_mode_changed",
+        "title": {
+          "en": "The operating mode changed"
+        },
+        "tokens": [
+          {
+            "name": "mode",
+            "type": "string",
+            "title": {
+              "en": "Mode"
+            },
+            "example": {
+              "en": "eco"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=hot-water-heat-pump"
+          }
+        ]
+      },
+      {
+        "id": "pool_mode_changed",
+        "title": {
+          "en": "The operating mode changed"
+        },
+        "tokens": [
+          {
+            "name": "mode",
+            "type": "string",
+            "title": {
+              "en": "Mode"
+            },
+            "example": {
+              "en": "heat"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=pool-heat-pump"
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "hot_water_mode_is",
+        "title": {
+          "en": "The operating mode !{{is|isn't}}"
+        },
+        "titleFormatted": {
+          "en": "The operating mode !{{is|isn't}} [[mode]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=hot-water-heat-pump"
+          },
+          {
+            "name": "mode",
+            "type": "dropdown",
+            "title": {
+              "en": "Mode"
+            },
+            "values": [
+              {
+                "id": "eco",
+                "title": {
+                  "en": "Eco"
+                }
+              },
+              {
+                "id": "hybrid",
+                "title": {
+                  "en": "Hybrid"
+                }
+              },
+              {
+                "id": "fast",
+                "title": {
+                  "en": "Fast"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pool_mode_is",
+        "title": {
+          "en": "The operating mode !{{is|isn't}}"
+        },
+        "titleFormatted": {
+          "en": "The operating mode !{{is|isn't}} [[mode]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=pool-heat-pump"
+          },
+          {
+            "name": "mode",
+            "type": "dropdown",
+            "title": {
+              "en": "Mode"
+            },
+            "values": [
+              {
+                "id": "heat",
+                "title": {
+                  "en": "Heating"
+                }
+              },
+              {
+                "id": "cool",
+                "title": {
+                  "en": "Cooling"
+                }
+              },
+              {
+                "id": "auto",
+                "title": {
+                  "en": "Auto"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "silent_mode_is",
+        "title": {
+          "en": "Silent mode !{{is|isn't}} on"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=pool-heat-pump"
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "id": "set_hot_water_mode",
+        "title": {
+          "en": "Set the operating mode"
+        },
+        "titleFormatted": {
+          "en": "Set the operating mode to [[mode]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=hot-water-heat-pump"
+          },
+          {
+            "name": "mode",
+            "type": "dropdown",
+            "title": {
+              "en": "Mode"
+            },
+            "values": [
+              {
+                "id": "eco",
+                "title": {
+                  "en": "Eco"
+                }
+              },
+              {
+                "id": "hybrid",
+                "title": {
+                  "en": "Hybrid"
+                }
+              },
+              {
+                "id": "fast",
+                "title": {
+                  "en": "Fast"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "set_pool_mode",
+        "title": {
+          "en": "Set the operating mode"
+        },
+        "titleFormatted": {
+          "en": "Set the operating mode to [[mode]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=pool-heat-pump"
+          },
+          {
+            "name": "mode",
+            "type": "dropdown",
+            "title": {
+              "en": "Mode"
+            },
+            "values": [
+              {
+                "id": "heat",
+                "title": {
+                  "en": "Heating"
+                }
+              },
+              {
+                "id": "cool",
+                "title": {
+                  "en": "Cooling"
+                }
+              },
+              {
+                "id": "auto",
+                "title": {
+                  "en": "Auto"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "set_silent_mode",
+        "title": {
+          "en": "Set silent mode"
+        },
+        "titleFormatted": {
+          "en": "Turn silent mode [[state]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=pool-heat-pump"
+          },
+          {
+            "name": "state",
+            "type": "dropdown",
+            "title": {
+              "en": "State"
+            },
+            "values": [
+              {
+                "id": "on",
+                "title": {
+                  "en": "On"
+                }
+              },
+              {
+                "id": "off",
+                "title": {
+                  "en": "Off"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "drivers": [
+    {
+      "name": {
+        "en": "Hot Water Heat Pump"
+      },
+      "class": "heater",
+      "capabilities": [
+        "onoff",
+        "target_temperature",
+        "measure_temperature",
+        "measure_temperature.top",
+        "measure_temperature.bottom",
+        "measure_temperature.coil",
+        "measure_temperature.ambient",
+        "hot_water_mode",
+        "alarm_generic"
+      ],
+      "capabilitiesOptions": {
+        "target_temperature": {
+          "min": 38,
+          "max": 75,
+          "step": 0.5
+        },
+        "measure_temperature": {
+          "title": {
+            "en": "Water temperature"
+          }
+        },
+        "measure_temperature.top": {
+          "title": {
+            "en": "Tank top"
+          }
+        },
+        "measure_temperature.bottom": {
+          "title": {
+            "en": "Tank bottom"
+          }
+        },
+        "measure_temperature.coil": {
+          "title": {
+            "en": "Coil"
+          }
+        },
+        "measure_temperature.ambient": {
+          "title": {
+            "en": "Ambient"
+          }
+        },
+        "alarm_generic": {
+          "title": {
+            "en": "Fault"
+          }
+        }
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "cloud"
+      ],
+      "images": {
+        "small": "/drivers/hot-water-heat-pump/assets/images/small.png",
+        "large": "/drivers/hot-water-heat-pump/assets/images/large.png",
+        "xlarge": "/drivers/hot-water-heat-pump/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "login_credentials",
+          "template": "login_credentials",
+          "options": {
+            "logo": "login-page-cover.png",
+            "usernameLabel": {
+              "en": "Email address"
+            },
+            "usernamePlaceholder": {
+              "en": "name@example.com"
+            },
+            "passwordLabel": {
+              "en": "Password"
+            },
+            "passwordPlaceholder": {
+              "en": "Password"
+            }
+          }
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "repair": [
+        {
+          "id": "login_credentials",
+          "template": "login_credentials",
+          "options": {
+            "logo": "login-page-cover.png",
+            "usernameLabel": {
+              "en": "Email address"
+            },
+            "usernamePlaceholder": {
+              "en": "name@example.com"
+            },
+            "passwordLabel": {
+              "en": "Password"
+            },
+            "passwordPlaceholder": {
+              "en": "Password"
+            }
+          }
+        }
+      ],
+      "id": "hot-water-heat-pump",
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "Heating"
+          },
+          "children": [
+            {
+              "id": "hysteresis",
+              "type": "number",
+              "label": {
+                "en": "Restart hysteresis (°C)"
+              },
+              "hint": {
+                "en": "How far the water temperature may drop below the target before the heat pump restarts (protocol code R03)."
+              },
+              "value": 5,
+              "min": 1,
+              "max": 20,
+              "step": 0.5,
+              "units": {
+                "en": "°C"
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Connection"
+          },
+          "children": [
+            {
+              "id": "poll_interval",
+              "type": "number",
+              "label": {
+                "en": "Poll interval (seconds)"
+              },
+              "hint": {
+                "en": "How often to fetch the latest values from the cloud. The official app polls every 300 seconds."
+              },
+              "value": 300,
+              "min": 60,
+              "max": 900,
+              "units": {
+                "en": "s"
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Advanced"
+          },
+          "children": [
+            {
+              "id": "sensor_mapping",
+              "type": "dropdown",
+              "label": {
+                "en": "Temperature sensor layout"
+              },
+              "hint": {
+                "en": "Different firmware generations report the tank sensors on different codes. If the reported temperatures look swapped (e.g. ambient shows tank temperature), try the alternate layout."
+              },
+              "value": "alternate",
+              "values": [
+                {
+                  "id": "alternate",
+                  "label": {
+                    "en": "Layout A (T01 = ambient)"
+                  }
+                },
+                {
+                  "id": "standard",
+                  "label": {
+                    "en": "Layout B (T01 = tank bottom)"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Pool Heat Pump"
+      },
+      "class": "heater",
+      "capabilities": [
+        "onoff",
+        "target_temperature",
+        "measure_temperature",
+        "measure_temperature.outlet",
+        "measure_temperature.ambient",
+        "pool_mode",
+        "silent_mode",
+        "alarm_generic"
+      ],
+      "capabilitiesOptions": {
+        "target_temperature": {
+          "min": 12,
+          "max": 42,
+          "step": 0.5
+        },
+        "measure_temperature": {
+          "title": {
+            "en": "Water (inlet)"
+          }
+        },
+        "measure_temperature.outlet": {
+          "title": {
+            "en": "Water (outlet)"
+          }
+        },
+        "measure_temperature.ambient": {
+          "title": {
+            "en": "Ambient"
+          }
+        },
+        "alarm_generic": {
+          "title": {
+            "en": "Fault"
+          }
+        }
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "cloud"
+      ],
+      "images": {
+        "small": "/drivers/pool-heat-pump/assets/images/small.png",
+        "large": "/drivers/pool-heat-pump/assets/images/large.png",
+        "xlarge": "/drivers/pool-heat-pump/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "login_credentials",
+          "template": "login_credentials",
+          "options": {
+            "logo": "login-page-cover.png",
+            "usernameLabel": {
+              "en": "Email address"
+            },
+            "usernamePlaceholder": {
+              "en": "name@example.com"
+            },
+            "passwordLabel": {
+              "en": "Password"
+            },
+            "passwordPlaceholder": {
+              "en": "Password"
+            }
+          }
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "repair": [
+        {
+          "id": "login_credentials",
+          "template": "login_credentials",
+          "options": {
+            "logo": "login-page-cover.png",
+            "usernameLabel": {
+              "en": "Email address"
+            },
+            "usernamePlaceholder": {
+              "en": "name@example.com"
+            },
+            "passwordLabel": {
+              "en": "Password"
+            },
+            "passwordPlaceholder": {
+              "en": "Password"
+            }
+          }
+        }
+      ],
+      "id": "pool-heat-pump",
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "Connection"
+          },
+          "children": [
+            {
+              "id": "poll_interval",
+              "type": "number",
+              "label": {
+                "en": "Poll interval (seconds)"
+              },
+              "hint": {
+                "en": "How often to fetch the latest values from the cloud. The official app polls every 300 seconds."
+              },
+              "value": 300,
+              "min": 60,
+              "max": 900,
+              "units": {
+                "en": "s"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "capabilities": {
+    "hot_water_mode": {
+      "type": "enum",
+      "title": {
+        "en": "Operating mode"
+      },
+      "desc": {
+        "en": "Operating mode of the hot water heat pump"
+      },
+      "values": [
+        {
+          "id": "eco",
+          "title": {
+            "en": "Eco"
+          }
+        },
+        {
+          "id": "hybrid",
+          "title": {
+            "en": "Hybrid"
+          }
+        },
+        {
+          "id": "fast",
+          "title": {
+            "en": "Fast"
+          }
+        }
+      ],
+      "getable": true,
+      "setable": true,
+      "uiComponent": "picker",
+      "icon": "/assets/capabilities/mode.svg"
+    },
+    "pool_mode": {
+      "type": "enum",
+      "title": {
+        "en": "Operating mode"
+      },
+      "desc": {
+        "en": "Operating mode of the pool heat pump"
+      },
+      "values": [
+        {
+          "id": "heat",
+          "title": {
+            "en": "Heating"
+          }
+        },
+        {
+          "id": "cool",
+          "title": {
+            "en": "Cooling"
+          }
+        },
+        {
+          "id": "auto",
+          "title": {
+            "en": "Auto"
+          }
+        }
+      ],
+      "getable": true,
+      "setable": true,
+      "uiComponent": "picker",
+      "icon": "/assets/capabilities/mode.svg"
+    },
+    "silent_mode": {
+      "type": "boolean",
+      "title": {
+        "en": "Silent mode"
+      },
+      "desc": {
+        "en": "Run the heat pump at reduced fan and compressor speed"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "toggle",
+      "uiQuickAction": false,
+      "icon": "/assets/capabilities/silent.svg",
+      "insights": false
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "au.com.cloudpixel.hitemp-aquatemp",
+  "version": "1.0.0",
+  "compatibility": ">=5.0.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "HiTemp & AquaTemp"
+  },
+  "description": {
+    "en": "Smart control for your hot water and pool heat pumps"
+  },
+  "category": [
+    "climate"
+  ],
+  "permissions": [],
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "brandColor": "#0F8FFD",
+  "author": {
+    "name": "Keegan Cruickshank",
+    "email": "keegan@cloudpixel.com.au"
+  },
+  "support": "mailto:keegan@cloudpixel.com.au",
+  "source": "https://github.com/keegancraigcruickshank/hitemp-aquatemp-homey",
+  "bugs": {
+    "url": "https://github.com/keegancraigcruickshank/hitemp-aquatemp-homey/issues"
+  },
+  "tags": {
+    "en": [
+      "hitemp",
+      "evoheat",
+      "aquatemp",
+      "heat pump",
+      "hot water",
+      "pool",
+      "pool heater",
+      "water heater"
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Operating mode"
+  },
+  "desc": {
+    "en": "Operating mode of the pool heat pump"
+  },
+  "values": [
+    {
+      "id": "heat",
+      "title": {
+        "en": "Heating"
+      }
+    },
+    {
+      "id": "cool",
+      "title": {
+        "en": "Cooling"
+      }
+    },
+    {
+      "id": "auto",
+      "title": {
+        "en": "Auto"
+      }
+    }
+  ],
+  "getable": true,
+  "setable": true,
+  "uiComponent": "picker",
+  "icon": "/assets/capabilities/mode.svg"
+}

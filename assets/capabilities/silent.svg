@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Crescent moon -->
+  <path d="M64 12 a40 40 0 1 0 24 52 a34 34 0 0 1 -24 -52 Z"
+        fill="none" stroke="#000" stroke-width="8" stroke-linejoin="round"/>
+</svg>

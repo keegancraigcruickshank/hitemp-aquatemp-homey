@@ -1,0 +1,6 @@
+{
+  "device": {
+    "offline": "The heat pump is offline. Check its Wi-Fi connection.",
+    "fault": "The heat pump reports a fault."
+  }
+}

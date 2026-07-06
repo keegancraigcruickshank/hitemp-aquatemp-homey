@@ -1,0 +1,33 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Operating mode"
+  },
+  "desc": {
+    "en": "Operating mode of the hot water heat pump"
+  },
+  "values": [
+    {
+      "id": "eco",
+      "title": {
+        "en": "Eco"
+      }
+    },
+    {
+      "id": "hybrid",
+      "title": {
+        "en": "Hybrid"
+      }
+    },
+    {
+      "id": "fast",
+      "title": {
+        "en": "Fast"
+      }
+    }
+  ],
+  "getable": true,
+  "setable": true,
+  "uiComponent": "picker",
+  "icon": "/assets/capabilities/mode.svg"
+}
